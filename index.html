@@ -324,23 +324,23 @@ footer.end strong{color:var(--ink)}
           Code
         </a>
         <div class="name">The Vayu Project · AWS serverless &amp; ESP32-S3</div>
-        <h3>Should we walk to school today?</h3>
-        <p>At 8 AM after Diwali in Delhi, city AQI apps say "bad" and leave a parent guessing. I built the hackathon version solo in 3 days: a live advisor pulling ~7,000 monitors plus an ESP32-S3 room sensor over Web Bluetooth. Fixed rules compute every decision, Amazon Bedrock only rewords it, and code strips any reply that invents a number.</p>
+        <h3>Should we go to school today?</h3>
+        <p>At 8 AM the day after Diwali in Delhi, official alerts sit at GRAP Stage II across NCR while the monitor down the road hits US AQI 500. I built the hackathon version solo in 3 days: a live advisor pulling ~7,000 monitors plus an ESP32-S3 room sensor over Web Bluetooth. Fixed rules compute every decision, Amazon Bedrock only rewords it, and code strips any reply that invents a number.</p>
         <div class="award"><span class="medal" aria-hidden="true">★</span><span>Winner, Air track · AWS Environmental Hacks 2026</span></div>
 
         <div class="toy" aria-label="Interactive Vayu guardrail simulator">
           <div class="toy-head">
-            <b>Test the number guardrail</b>
+            <b>Test the guardrail &amp; Delhi GRAP II case</b>
             <div class="pills" role="group" aria-label="Air quality scenarios">
-              <button type="button" class="pill" data-vayu="diwali" aria-pressed="true">Post-Diwali (AQI 500)</button>
+              <button type="button" class="pill" data-vayu="diwali" aria-pressed="true">Day after Diwali (GRAP II)</button>
               <button type="button" class="pill" data-vayu="moderate" aria-pressed="false">AQI 61 drift</button>
               <button type="button" class="pill" data-vayu="hallucinate" aria-pressed="false">Model invents number</button>
             </div>
           </div>
           <div class="vayu-out" aria-live="polite">
             <div class="vayu-verdict" id="v-verdict">Stay in today. Move school assembly indoors.</div>
-            <div class="vayu-meta" id="v-meta">Source: Lodhi Road monitor (3.8 km away, live). US AQI 500.</div>
-            <div class="vayu-guard" id="v-guard">Guard check passed: every number in Bedrock's reply matches the verified snapshot.</div>
+            <div class="vayu-meta" id="v-meta">21 Oct 2025 · Lodhi Road monitor (3.8 km away). US AQI 500 while NCR's official order was GRAP Stage II.</div>
+            <div class="vayu-guard" id="v-guard">Local vs official check: the app labels its 24h CPCB band as a per-monitor estimate so it never contradicts or pretends to be the official CAQM order.</div>
           </div>
         </div>
 
@@ -348,6 +348,7 @@ footer.end strong{color:var(--ink)}
           <summary>Architecture, cost &amp; what broke live</summary>
           <div class="story">
             <p><b>Stack:</b> TypeScript monorepo, React + MapLibre, AWS CDK (Lambda arm64, API Gateway, CloudFront, DynamoDB, EventBridge), Bedrock Nova Micro + Guardrail, Polly voice, 1,285 tests (<code>make prove</code>), ~$4.50/month idle, atomic DynamoDB daily quotas.</p>
+            <p><b>GRAP Stage II bug caught from a screenshot:</b> When a screenshot showed AQI 500 beside GRAP Stage II, I traced it to the stage calculation taking the last 24 hours a monitor had rather than the last 24 real hours, pulling older cleaner readings across gaps. Fixed by requiring 16+ hours of recent data and stopping PM10 stretching.</p>
             <p><b>Teammate split:</b> I built the entire hackathon web app, backend, rules, AWS infra, and ESP32-S3 firmware (Oct 10–12). A teammate later added Capacitor phone wrappers.</p>
             <p class="note"><b>What broke on first deploy</b>My own Bedrock Guardrail blocked my own rewording prompt as a "prompt attack" when placed in the user message, silencing the AI completely. Moving it to the system prompt fixed it, while the deterministic rules kept answering users in the meantime.</p>
           </div>
@@ -573,8 +574,8 @@ addEventListener('load', markNav);
 const vayuCases = {
   diwali: {
     verdict: 'Stay in today. Move school assembly indoors.',
-    meta: 'Source: Lodhi Road monitor (3.8 km away, live). US AQI 500.',
-    guard: "Guard check passed: every number in Bedrock's reply matches the verified snapshot."
+    meta: "21 Oct 2025 · Lodhi Road monitor (3.8 km away). US AQI 500 while NCR's official order was GRAP Stage II.",
+    guard: "Local vs official check: the app labels its 24h CPCB band as a per-monitor estimate so it never contradicts or pretends to be the official CAQM order."
   },
   moderate: {
     verdict: 'Walk is okay for most; sensitive kids should keep it short.',
