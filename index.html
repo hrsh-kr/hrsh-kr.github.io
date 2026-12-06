@@ -1,301 +1,641 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fbf8f1">
-<title>Harsh Kumar · I build it, I break it, I fix it</title>
-<meta name="description" content="Harsh Kumar, computer science at IIIT Delhi. Hardware and software for air, driving and security. Open to full time and internship roles.">
+<title>Harsh Kumar | I build it, break it, fix it</title>
+<meta name="description" content="Harsh Kumar, Computer Science at IIIT Delhi (2027). Building AI guardrails, edge ML hardware, and secure backends. Open to full-time and internship roles.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='84' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* one column, one typeface, plenty of room. Personality: the typed line, a colour per project, one sticky note. */
-:root{color-scheme:light;--bg:#fbf8f1;--ink:#1d1d1f;--mute:#55555c;--line:#e6dfcf;--net:rgba(70,130,200,.11);--chip:#fff;--hi:#ffe14d;
- --orange:#b8470c;--sky:#0763a8;--butter:#8a5b00;--lav:#5b3fc4;--rose:#c22f66;--teal:#0f8a6a;--sage:#4d7c0f;--aqua:#0a6f94}
+:root{
+  color-scheme:light;
+  --bg:#fbf8f1;
+  --ink:#1d1d1f;
+  --mute:#52525b;
+  --line:#e5decb;
+  --net:rgba(70,130,200,.10);
+  --chip:#ffffff;
+  --hi:#ffe14d;
+  --orange:#b8470c;
+  --sky:#0763a8;
+  --butter:#8a5b00;
+  --lav:#5b3fc4;
+  --rose:#c22f66;
+  --teal:#0f8a6a;
+  --sage:#4d7c0f;
+  --aqua:#0a6f94;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;
- background-image:linear-gradient(var(--net) 1px,transparent 1px),linear-gradient(90deg,var(--net) 1px,transparent 1px);background-size:44px 44px}
-.shell{max-width:1080px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:64px;align-items:start}
-header{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;padding:36px 0 28px}
-header>*{flex:none}
-main{min-width:0;padding:56px 0 48px}
-main section:first-child{margin-top:0}
-section{scroll-margin-top:40px}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:14px;font-weight:600}
-nav a{color:var(--mute);text-decoration:none;padding:3px 0}nav a:hover,nav a.on{color:var(--ink)}nav a.on::before{content:"→ "}
-.foot{margin-top:auto;padding-top:18px}
-.gh{display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 14px 0 11px;border-radius:99px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);transition:background .2s,color .2s,translate .2s}
-.gh svg{width:18px;height:18px;fill:currentColor}.gh:hover{background:var(--ink);color:var(--bg);translate:0 -2px}
-.work>.gh{position:absolute;top:15px;right:0}
-.work>.name{padding-right:100px}
-a{color:inherit;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
-a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:3px}
-h1,h2,h3{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+body{
+  font:16.5px/1.62 "Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  background-image:linear-gradient(var(--net) 1px,transparent 1px),linear-gradient(90deg,var(--net) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-font-smoothing:antialiased;
+}
+.skip{
+  position:absolute;left:-9999px;top:12px;
+  background:var(--ink);color:var(--bg);
+  padding:8px 14px;border-radius:8px;font-weight:600;z-index:100;text-decoration:none;
+}
+.skip:focus{left:12px}
 
-header img{width:68px;height:68px;border-radius:50%;display:block}
-.hello{margin:12px 0 2px;color:var(--mute)}
-h1{font-size:30px;cursor:pointer}
+.shell{
+  max-width:1120px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:360px minmax(0,1fr);gap:60px;align-items:start;
+}
+header.rail{
+  position:sticky;top:0;height:100vh;height:100dvh;
+  overflow-y:auto;scrollbar-width:none;
+  display:flex;flex-direction:column;padding:34px 0 26px;
+}
+header.rail>*{flex:none}
+main{min-width:0;padding:52px 0 64px}
+section{scroll-margin-top:36px}
+section+section{margin-top:68px}
+
+.avatar-row{display:flex;align-items:center;gap:14px}
+header img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--line)}
+.id-meta{font-size:13.5px;color:var(--mute);line-height:1.35}
+.id-meta strong{display:block;color:var(--ink);font-size:15px}
+
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.hello{margin-top:16px;font-size:28px;font-weight:700;line-height:1.18;letter-spacing:-.025em}
+h1{font-size:28px;margin-top:2px;cursor:pointer}
 h1 .typed{background:linear-gradient(var(--hi),var(--hi)) 0 88%/100% .36em no-repeat;white-space:nowrap}
 h1 .typed:empty{background:none}
 .ln{display:block;min-height:1.2em;white-space:nowrap}
-.caret{display:inline-block;width:3px;height:.9em;margin-left:4px;vertical-align:-.1em;background:var(--ink);animation:blink 1.05s steps(1) infinite}
-.busy .caret{animation:none}@keyframes blink{50%{opacity:0}}
-.intro{margin-top:8px;max-width:52ch;font-size:15.5px;line-height:1.55}
-.about{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55}
-.about h2{margin-bottom:4px}.away{margin-top:6px;color:var(--mute)}
-.talk{margin:10px 0 10px;font-size:14.5px;color:var(--mute)}.talk b{color:var(--ink)}
+.caret{display:inline-block;width:3px;height:.88em;margin-left:4px;vertical-align:-.1em;background:var(--ink);animation:blink 1.05s steps(1) infinite}
+.busy .caret{animation:none}
+@keyframes blink{50%{opacity:0}}
+
+.intro{margin-top:12px;max-width:44ch;font-size:15px;line-height:1.58;color:var(--ink)}
+.about{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--mute)}
+.about h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.away{margin-top:8px;color:var(--ink)}
+
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;font-weight:600}
+nav a{color:var(--mute);text-decoration:none;min-block-size:24px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on::before{content:"→ ";content:"→ " / ""}
+
+.foot{margin-top:auto;padding-top:18px}
+.open{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute)}
+.open i{width:8px;height:8px;border-radius:50%;background:#1fa968;flex:none}
+.talk{margin:8px 0 10px;font-size:14px;color:var(--mute)}.talk b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-weight:600;font-size:14.5px}
 .links.second{margin-top:10px}
-.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-weight:600;font-size:15px}
-.mail{background:var(--ink);color:var(--bg);text-decoration:none;padding:9px 20px;border-radius:99px}
-.open{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--mute)}
-.open i{width:8px;height:8px;border-radius:50%;background:#22b573;flex:none}
+.mail{background:var(--ink);color:var(--bg);text-decoration:none;padding:8px 18px;border-radius:99px;min-block-size:36px;display:inline-flex;align-items:center}
+.mail:hover{opacity:.9}
 
-section{margin-top:76px}
-h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:8px}
+.gh{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  min-block-size:34px;padding:0 13px 0 10px;border-radius:99px;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  transition:background .2s,color .2s,translate .2s;
+}
+.gh svg{width:17px;height:17px;fill:currentColor}
+.gh:hover{background:var(--ink);color:var(--bg);translate:0 -1px}
 
-.work{--c:var(--sky);position:relative;padding:28px 0 26px 24px;border-top:1px solid var(--line)}
-.work::before{content:"";position:absolute;left:0;top:38px;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
-.name{font-size:13px;font-weight:600;color:var(--c)}
-h3{font-size:25px;margin:4px 0 8px}
-.award{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:5px 15px 5px 5px;border-radius:99px;background:var(--chip);border:1px solid var(--line);font-size:13px;line-height:1.35;--m1:#fff3b0;--m2:#f2b705}
-.medal{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#3d2a00;background:radial-gradient(circle at 32% 28%,var(--m1),var(--m2) 75%);box-shadow:0 0 14px color-mix(in srgb,var(--m2) 55%,transparent)}
-.silver{--m1:#fff;--m2:#aebccd}.bronze{--m1:#ffe0c2;--m2:#d08a4e}
-details{margin-top:14px}
-summary{display:inline-block;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--c)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:" +"}details[open] summary::after{content:" −"}
-.story{margin-top:12px;display:grid;gap:12px;font-size:15.5px;color:var(--mute);justify-items:start}
-.story b{color:var(--ink)}
-.note{margin:4px 0;padding:12px 16px;background:#fff09a;color:#27240f;font-size:14.5px;line-height:1.5;rotate:-1.2deg;box-shadow:0 12px 20px -14px rgba(0,0,0,.6);max-width:38ch}
-.note b{display:block;color:#27240f}
-.go{display:flex;gap:20px;flex-wrap:wrap;color:var(--ink);font-weight:600;font-size:14.5px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
 
-.log{width:100%;display:grid;gap:6px}
-.log label{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;align-items:center}
-.log input{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
-.log em{font-style:normal;font-size:13px;font-weight:600;color:var(--c)}
-.log .bad input{border-color:#ff5d4f}.log .bad em{color:#ff5d4f}
-.reset{font:inherit;font-size:13px;font-weight:600;color:var(--c);background:none;border:0;cursor:pointer}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-head h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.sec-hint{font-size:13px;color:var(--mute)}
 
-ul{list-style:none}
-li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:15px 0;border-top:1px solid var(--line);font-size:15.5px}
-li span{color:var(--mute)}
-li b{display:block;color:var(--ink);font-size:16px}
-li em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-li .award{margin:0;align-self:center}
-
-.about{border-top:1px solid var(--line);padding-top:20px}
-.about p+p{margin-top:10px;color:var(--mute);font-size:15.5px}
-footer{margin-top:84px;text-align:center}
-footer h3{font-size:34px;margin-bottom:8px}
-footer p{color:var(--mute);margin-bottom:20px}
-footer .mail{display:inline-block;font-weight:600;font-size:15px}
-
-@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}header{position:static;height:auto;overflow:visible;padding:36px 0 0}nav{display:none}.foot{margin-top:0}main{padding-top:0;padding-bottom:64px}main section:first-child{margin-top:64px}}
-@media(min-width:861px) and (max-height:760px){header{padding:20px 0 16px}header img{width:52px;height:52px}.hello{margin-top:8px}h1{font-size:25px}.intro,.about,.talk{font-size:13.5px;line-height:1.45}.about{margin-top:10px;padding-top:8px}.away{display:none}nav{margin-top:8px}.foot{padding-top:10px}.talk{margin:6px 0}.mail{padding:6px 16px}.links.second{margin-top:6px}}
-@media(max-width:520px){li .gh{justify-self:start;margin-top:6px}section{margin-top:60px}li{grid-template-columns:minmax(0,1fr)}li .award{justify-self:start;margin-top:6px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
-/* a flat, washed "fog" card for every entry on the right */
-h2{margin-bottom:12px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cards>.wide{grid-column:1/-1}
-.work{--fog:#edeae3;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:24px 26px 22px;background:var(--fog);border:1px solid color-mix(in srgb,var(--ink) 7%,var(--fog));border-radius:18px;box-shadow:0 1px 2px rgba(80,60,20,.05),0 14px 28px -22px rgba(80,60,20,.35);transition:border-color .2s,box-shadow .2s,translate .2s}
-.work::before{display:none}
-@media(hover:hover){.work:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--fog));box-shadow:0 2px 4px rgba(80,60,20,.06),0 20px 32px -22px rgba(80,60,20,.42);translate:0 -2px}}
-.name{display:flex;align-items:center;gap:9px;padding-right:0}
+.work{
+  --c:var(--sky);--fog:#edeae3;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  padding:24px 26px 22px;
+  background:var(--fog);
+  border:1px solid color-mix(in srgb,var(--ink) 8%,var(--fog));
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(80,60,20,.05),0 14px 28px -22px rgba(80,60,20,.32);
+  transition:border-color .2s,box-shadow .2s,translate .2s;
+}
+@media(hover:hover){
+  .work:hover{
+    border-color:color-mix(in srgb,var(--c) 45%,var(--fog));
+    box-shadow:0 2px 4px rgba(80,60,20,.06),0 20px 32px -22px rgba(80,60,20,.4);
+    translate:0 -2px;
+  }
+}
+.name{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--c)}
 .name::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
-.work:has(>.gh)>.name{padding-right:100px}
+.work.wide:has(>.gh)>.name{padding-right:96px}
 .work>.gh{position:absolute;top:18px;right:20px;background:#fff}
 .work>.gh:hover{background:var(--ink)}
-.work>h3{margin-top:10px}
-.work:not(.wide)>.gh{position:static;order:9;margin-top:auto}
-.work:not(.wide)>.gh:only-child{margin-top:0}
-.work:not(.wide):has(>.gh)>.name{padding-right:0}
-.work:not(.wide)>p,.work:not(.wide)>.award{margin-bottom:14px}
-.work .award,.log input{background:#fff}
-.work>.award{margin-top:14px}
-.work details{width:100%}
-@media(max-width:1020px){.cards{grid-template-columns:1fr}.work:not(.wide)>.gh{position:absolute;order:0;margin-top:0}.work:not(.wide):has(>.gh)>.name{padding-right:100px}.work:not(.wide)>p{margin-bottom:0}}
-@media(max-width:520px){.work{padding:20px 18px}.work>.gh{top:14px;right:14px}}
+.work:not(.wide)>.gh{position:static;order:9;margin-top:16px}
+.work h3{font-size:23px;margin:10px 0 8px}
+.work>p{font-size:15.5px;color:var(--ink);line-height:1.58}
+.work>p+p{margin-top:8px;color:var(--mute);font-size:15px}
 
-/* the greeting is as big and bold as the headline */
-.hello{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin:14px 0 6px}
-@media(min-width:861px) and (max-height:760px){.hello{font-size:25px;margin-top:8px}}
+.award{
+  display:inline-flex;align-items:center;gap:9px;margin-top:14px;
+  padding:4px 14px 4px 4px;border-radius:99px;
+  background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.35;
+  --m1:#fff3b0;--m2:#f2b705;
+}
+.medal{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:700;color:#3d2a00;
+  background:radial-gradient(circle at 32% 28%,var(--m1),var(--m2) 75%);
+}
+.silver{--m1:#fff;--m2:#aebccd}
+.bronze{--m1:#ffe0c2;--m2:#d08a4e}
+
+.go{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;font-weight:600;font-size:14.5px}
+.go a{display:inline-flex;align-items:center;min-block-size:28px}
+
+/* Interactive toys inside cards */
+.toy{
+  width:100%;margin-top:16px;padding:14px 16px;
+  border-radius:12px;background:rgba(255,255,255,.72);
+  border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
+  font-size:14px;
+}
+.toy-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.toy-head b{font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  font:inherit;font-size:12.5px;font-weight:600;
+  padding:4px 11px;min-block-size:28px;border-radius:99px;
+  border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;
+}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vayu-out{display:grid;gap:6px;line-height:1.5}
+.vayu-verdict{font-size:16px;font-weight:700;color:var(--ink)}
+.vayu-meta{font-size:13px;color:var(--mute)}
+.vayu-guard{
+  margin-top:4px;padding:8px 10px;border-radius:8px;font-size:13px;
+  background:#f7f4ec;border-left:3px solid var(--c);color:var(--ink);
+}
+
+.chart{width:100%;margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.bar span{color:var(--mute);font-weight:500}
+.track{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:99px;height:24px;padding:2px;overflow:hidden}
+.track i{
+  display:flex;align-items:center;justify-content:flex-end;
+  height:100%;width:var(--w);min-width:68px;padding:0 10px;border-radius:99px;
+  background:color-mix(in srgb,var(--c) 22%,#fff);color:var(--ink);
+  font-style:normal;font-size:12px;font-weight:700;
+}
+.bar.after .track i{background:var(--c);color:#fff}
+
+.log{width:100%;display:grid;gap:6px;margin-top:8px}
+.log label{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center}
+.log input{
+  width:100%;min-width:0;min-block-size:34px;font:inherit;font-size:13.5px;
+  color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+}
+.log em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--c);text-align:right}
+.log .bad input{border-color:#d93025}
+.log .bad em{color:#d93025}
+.toy-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:13px;color:var(--mute)}
+.reset{font:inherit;font-size:13px;font-weight:600;color:var(--c);background:none;border:0;cursor:pointer;min-block-size:28px;padding:2px 6px}
+
+details{margin-top:14px;width:100%}
+summary{
+  display:inline-flex;align-items:center;min-block-size:28px;
+  cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--c);
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";content:" +" / ""}
+details[open] summary::after{content:" −";content:" −" / ""}
+.story{margin-top:10px;display:grid;gap:10px;font-size:14.5px;color:var(--mute);line-height:1.58;justify-items:start}
+.story b{color:var(--ink)}
+.note{
+  margin:2px 0;padding:11px 14px;background:#fff09a;color:#27240f;
+  font-size:14px;line-height:1.5;rotate:-.8deg;
+  box-shadow:0 10px 18px -14px rgba(0,0,0,.55);max-width:46ch;
+}
+.note b{display:block;color:#27240f;margin-bottom:2px}
+
+footer.end{
+  margin-top:64px;padding-top:28px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
+  font-size:14px;color:var(--mute);
+}
+footer.end strong{color:var(--ink)}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0 22px}
+  header.rail{position:static;height:auto;overflow:visible;padding:32px 0 0}
+  nav{display:none}
+  .foot{margin-top:20px}
+  main{padding:44px 0 56px}
+}
+@media(max-width:1040px){
+  .cards{grid-template-columns:1fr}
+  .work:not(.wide)>.gh{position:absolute;top:18px;right:20px;margin-top:0}
+  .work:has(>.gh)>.name{padding-right:96px}
+}
+@media(min-width:901px) and (max-height:760px){
+  header.rail{padding:20px 0 16px}
+  header img{width:52px;height:52px}
+  .hello,h1{font-size:24px}
+  .intro,.about,.talk{font-size:13.5px;line-height:1.45}
+  .away{display:none}
+  nav{margin-top:10px}
+  .foot{padding-top:10px}
+}
+@media(max-width:520px){
+  .work{padding:20px 18px}
+  .work>.gh{top:14px;right:14px}
+  section+section{margin-top:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
+<a class="skip" href="#wins">Skip to selected work</a>
 
-<header>
- <img src="avatar.jpg" alt="Harsh Kumar" width="405" height="405">
- <p class="hello">Hi, I'm Harsh.</p>
- <h1 aria-label="I build it. I break it. I fix it."><span aria-hidden="true"><span class="ln">I <span class="typed">build it.</span></span><span class="ln">I <span class="typed">break it.</span></span><span class="ln">I <span class="typed">fix it.</span></span></span></h1>
- <p class="intro">I study computer science at IIIT Delhi and make hardware and software for air, driving and security.</p>
- <div class="about">
-  <h2>About me</h2>
-  <p>I like work where a wrong answer matters. I enjoy the unglamorous parts too: calling suppliers, asking people what they really do, finding out why something broke.</p>
-  <p class="away">Away from the desk: badminton, dancing and design.</p>
- </div>
- <nav aria-label="Sections"><a href="#wins" class="on">Achievements</a><a href="#exp">Experience</a><a href="#projects">Projects</a></nav>
- <div class="foot">
-  <p class="open"><i aria-hidden="true"></i>Open to full time and internship roles</p>
-  <p class="talk"><b>Let's talk.</b> Hiring, or stuck on something hard?</p>
-  <div class="links"><a class="mail" href="mailto:harsh41kr@gmail.com">harsh41kr@gmail.com</a></div>
-  <div class="links second"><a class="gh" href="https://github.com/hrsh-kr" aria-label="Harsh Kumar on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a><a href="https://linkedin.com/in/hrsh-kr">LinkedIn</a></div>
- </div>
+<div class="shell">
+<header class="rail">
+  <div class="avatar-row">
+    <img src="avatar.jpg" alt="Harsh Kumar" width="405" height="405" fetchpriority="high">
+    <div class="id-meta">
+      <strong>Harsh Kumar</strong>
+      <span>B.Tech CSE, IIIT Delhi (2027)</span>
+    </div>
+  </div>
+
+  <p class="hello">Hi, I'm Harsh.</p>
+  <h1 aria-label="I build it. I break it. I fix it.">
+    <span aria-hidden="true">
+      <span class="ln">I <span class="typed">build it.</span></span>
+      <span class="ln">I <span class="typed">break it.</span></span>
+      <span class="ln">I <span class="typed">fix it.</span></span>
+    </span>
+  </h1>
+
+  <p class="intro">I build AI systems with real guardrails, hardware sensors, and backend security. I test them hard enough to find what breaks, and publish the caveats alongside the wins.</p>
+
+  <div class="about">
+    <h2>How I work</h2>
+    <p>Most demos fall apart when they hit messy data, cheap hardware, or a real user. That is the part I enjoy: calling 50+ suppliers to source one fan, pentesting my own auth server, or trapping an LLM so it cannot invent a number.</p>
+    <p class="away">Off-screen: badminton, dancing, and design.</p>
+  </div>
+
+  <nav aria-label="Sections">
+    <a href="#wins" class="on">Flagship work</a>
+    <a href="#exp">Experience</a>
+    <a href="#projects">Systems &amp; more</a>
+  </nav>
+
+  <div class="foot">
+    <p class="open"><i aria-hidden="true"></i>Open to internships &amp; full-time engineering roles</p>
+    <p class="talk"><b>Let's talk.</b> Hiring a builder, or untangling a messy workflow?</p>
+    <div class="links">
+      <a class="mail" href="mailto:harsh41kr@gmail.com">harsh41kr@gmail.com</a>
+    </div>
+    <div class="links second">
+      <a class="gh" href="https://github.com/hrsh-kr" aria-label="Harsh Kumar on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/hrsh-kr">LinkedIn</a>
+    </div>
+  </div>
 </header>
 
 <main>
-<section id="wins" aria-labelledby="w">
- <h2 id="w">Achievements</h2>
- <div class="cards">
- <article class="work wide" style="--c:var(--orange);--fog:#f3e4da">
-  <a class="gh" href="https://github.com/hrsh-kr/the-vayu-project" aria-label="Vayu web app code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-  <div class="name">Vayu web app</div>
-  <h3>Should we walk to school today?</h3>
-  <p>I built it on my own in 3 days, with Claude as my coding assistant. Fixed rules decide, and AI only explains.</p>
-  <div class="award "><span class="medal" aria-hidden="true">★</span><span>Winner, Air track · AWS Environmental Hacks 2026</span></div>
-  <details><summary>The story</summary><div class="story">
-   <p>If the AI makes up a number, you see the plain wording instead.</p>
-   <p class="note"><b>What broke</b>My own safety filter silenced the AI. The fixed rules kept answering.</p>
-  </div></details>
-  <p class="go"><a href="https://d3lmq1mze2gup3.cloudfront.net">Try the app ↗</a></p>
- </article>
- <article class="work" style="--c:var(--sky);--fog:#dfe8f1">
-  <a class="gh" href="https://github.com/hrsh-kr/License-Metric" aria-label="License-Metric code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-  <div class="name">License-Metric</div>
-  <h3>A sensor that spots rough driving</h3>
-  <p>Our team of three taught the sensor chip to do it. I built the data pipeline and dashboard.</p>
-  <div class="award "><span class="medal" aria-hidden="true">1st</span><span>ST AIoT Craft Hackathon · 50+ teams</span></div>
-  <details><summary>The story</summary><div class="story">
-   <p>We worked from 185,000+ sensor readings. Our first model, without gyroscope data, was right only about three times in four.</p>
-  </div></details>
- </article>
- <article class="work" style="--c:var(--rose);--fog:#f2e1e7">
-  <div class="name">ClaimCast</div>
-  <h3>What will insurance refuse?</h3>
-  <p>Shows patients, before admission, what their insurance is likely to refuse. A team project.</p>
-  <div class="award silver"><span class="medal" aria-hidden="true">2nd</span><span>GE HealthCare Challenge · 1st Runner Up</span></div>
- </article>
- <article class="work" style="--c:var(--teal);--fog:#dcebe5">
-  <div class="name">Amazon ML Challenge 2025</div>
-  <h3>Third of 80,000+</h3>
-  <p>In a team. I did the data analysis and features.</p>
-  <div class="award bronze"><span class="medal" aria-hidden="true">3rd</span><span>Third place · 80,000+ participants</span></div>
- </article>
- <article class="work" style="--c:var(--butter);--fog:#f0e9d2">
-  <div class="name">Vayu Labs · E-Pitch Café</div>
-  <h3>Budding Star category</h3>
-  <p>Won with our air purifier project.</p>
-  <div class="award "><span class="medal" aria-hidden="true">★</span><span>Winner · Budding Star category</span></div>
- </article>
- </div>
-</section>
+  <section id="wins" aria-labelledby="w">
+    <div class="sec-head">
+      <h2 id="w">Flagship work</h2>
+      <span class="sec-hint">Interactive checks &amp; honest post-mortems inside</span>
+    </div>
 
-<section id="exp" aria-labelledby="e">
- <h2 id="e">Experience</h2>
- <div class="cards">
- <article class="work wide" style="--c:var(--butter);--fog:#f0e9d2">
-  <div class="name">Software intern · STMicroelectronics · 2025</div>
-  <h3>How fast can a new intern start?</h3>
-  <p>About two days instead of a week, with an assistant I built over our setup guides.</p>
-  <details><summary>The story</summary><div class="story">
-   <p>The two days is an estimate from asking a few people. I also automated 200+ tests and sorted the failures into bugs and design weaknesses.</p>
-  </div></details>
- </article>
- <article class="work wide" style="--c:var(--orange);--fog:#f3e4da">
-  <div class="name">Vayu Labs · 2026 to now</div>
-  <h3>Project Lead, air purifier</h3>
-  <p>Our final year project, with a teammate. I handle hardware, testing and business.</p>
-  <details><summary>The story</summary><div class="story">
-   <p>After 50+ supplier calls, we built with parts we could buy. Airflow went from 191 to 523 CFM, though the case and filter both changed. It is still loud, and we haven't measured how fast it cleans a room.</p>
-   <p>The project won a seed grant of INR 1,00,000.</p>
-  </div></details>
- </article>
- <article class="work" style="--c:var(--lav);--fog:#e7e3f1">
-  <div class="name">CIPD, IIIT Delhi · 2025</div>
-  <h3>Development Head</h3>
-  <p>Led 5 prototype projects and 20+ members.</p>
- </article>
- <article class="work" style="--c:var(--sky);--fog:#edeae3">
-  <div class="name">IIIT Delhi · 2022 to 2027</div>
-  <h3>B.Tech, Computer Science</h3>
-  <p>Dean's List, 2024 to 25.</p>
- </article>
- </div>
-</section>
+    <div class="cards">
+      <article class="work wide" style="--c:var(--orange);--fog:#f4e6dc">
+        <a class="gh" href="https://github.com/hrsh-kr/the-vayu-project" aria-label="The Vayu Project code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <div class="name">The Vayu Project · AWS serverless &amp; ESP32-S3</div>
+        <h3>Should we walk to school today?</h3>
+        <p>At 8 AM after Diwali in Delhi, city AQI apps say "bad" and leave a parent guessing. I built the hackathon version solo in 3 days: a live advisor pulling ~7,000 monitors plus an ESP32-S3 room sensor over Web Bluetooth. Fixed rules compute every decision, Amazon Bedrock only rewords it, and code strips any reply that invents a number.</p>
+        <div class="award"><span class="medal" aria-hidden="true">★</span><span>Winner, Air track · AWS Environmental Hacks 2026</span></div>
 
-<section id="projects" aria-labelledby="p">
- <h2 id="p">Projects</h2>
- <div class="cards">
- <article class="work wide" style="--c:var(--lav);--fog:#e7e3f1">
-  <a class="gh" href="https://github.com/hrsh-kr/Secure-Job-Portal" aria-label="Meridian code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-  <div class="name">Meridian · security</div>
-  <h3>Can someone quietly edit the record?</h3>
-  <p>Our team of three built a secure job platform. I owned backend security, and we attacked our own work.</p>
-  <details><summary>The story, and try it</summary><div class="story">
-   <p>129 automated security checks on our own app, and 15+ weaknesses found testing other teams. Under heavy load, the log lock became the bottleneck.</p>
-   <p><b>Change any line.</b></p>
-   <div class="log"><label><input value="09:02 Asha logged in" aria-label="Log line 1"><em>sealed</em></label><label><input value="09:05 Asha opened a resume" aria-label="Log line 2"><em>sealed</em></label><label><input value="09:11 Admin changed a role" aria-label="Log line 3"><em>sealed</em></label></div>
-   <p class="verdict" aria-live="polite">Each line is sealed with the ones before it.</p>
-   <button class="reset" type="button">Reset</button>
-  </div></details>
- </article>
- <article class="work" style="--c:var(--sage);--fog:#e7ecd8">
-  <a class="gh" href="https://github.com/hrsh-kr/Degree-Certificate-Server" aria-label="Degree certificates code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-  <div class="name">Degree certificates</div>
-  <h3>Is this degree real?</h3>
-  <p>Signs certificates and rejects altered ones. Team of two.</p>
- </article>
- <article class="work" style="--c:var(--aqua);--fog:#dceaee">
-  <a class="gh" href="https://github.com/hrsh-kr/SyncWell" aria-label="SyncWell code on GitHub" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-  <div class="name">SyncWell</div>
-  <h3>An Android health tracker</h3>
-  <p>Team of four. I led the data layer.</p>
- </article>
- </div>
-</section>
+        <div class="toy" aria-label="Interactive Vayu guardrail simulator">
+          <div class="toy-head">
+            <b>Test the number guardrail</b>
+            <div class="pills" role="group" aria-label="Air quality scenarios">
+              <button type="button" class="pill" data-vayu="diwali" aria-pressed="true">Post-Diwali (AQI 500)</button>
+              <button type="button" class="pill" data-vayu="moderate" aria-pressed="false">AQI 61 drift</button>
+              <button type="button" class="pill" data-vayu="hallucinate" aria-pressed="false">Model invents number</button>
+            </div>
+          </div>
+          <div class="vayu-out" aria-live="polite">
+            <div class="vayu-verdict" id="v-verdict">Stay in today. Move school assembly indoors.</div>
+            <div class="vayu-meta" id="v-meta">Source: Lodhi Road monitor (3.8 km away, live). US AQI 500.</div>
+            <div class="vayu-guard" id="v-guard">Guard check passed: every number in Bedrock's reply matches the verified snapshot.</div>
+          </div>
+        </div>
 
+        <details>
+          <summary>Architecture, cost &amp; what broke live</summary>
+          <div class="story">
+            <p><b>Stack:</b> TypeScript monorepo, React + MapLibre, AWS CDK (Lambda arm64, API Gateway, CloudFront, DynamoDB, EventBridge), Bedrock Nova Micro + Guardrail, Polly voice, 1,285 tests (<code>make prove</code>), ~$4.50/month idle, atomic DynamoDB daily quotas.</p>
+            <p><b>Teammate split:</b> I built the entire hackathon web app, backend, rules, AWS infra, and ESP32-S3 firmware (Oct 10–12). A teammate later added Capacitor phone wrappers.</p>
+            <p class="note"><b>What broke on first deploy</b>My own Bedrock Guardrail blocked my own rewording prompt as a "prompt attack" when placed in the user message, silencing the AI completely. Moving it to the system prompt fixed it, while the deterministic rules kept answering users in the meantime.</p>
+          </div>
+        </details>
+        <p class="go"><a href="https://d3lmq1mze2gup3.cloudfront.net">Open live app ↗</a></p>
+      </article>
+
+      <article class="work" style="--c:var(--sky);--fog:#dfe8f1">
+        <a class="gh" href="https://github.com/hrsh-kr/License-Metric" aria-label="License-Metric code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <div class="name">License-Metric · Edge ML</div>
+        <h3>Inference inside the sensor chip</h3>
+        <p>Our team of three collected 185,000+ IMU readings across 30 real drives and compiled a decision tree directly onto an STM32 sensor chip's hardware DSP core (~10 µA, sub-100ms end-to-end). I owned the feature pipeline and React/Express telemetry dashboard.</p>
+        <div class="award"><span class="medal" aria-hidden="true">1st</span><span>ST AIoT Craft Hackathon · 50+ teams</span></div>
+        <details>
+          <summary>How accuracy jumped from ~76% to 98%+</summary>
+          <div class="story">
+            <p>Our first accelerometer-only model with 2-second windows confused speed bumps with hard braking (~75–76%). Adding gyroscope axes and shrinking windows to 500ms captured transient turns and braking cleanly. Honest caveat: 30 sessions from a small team is not yet a diverse driver benchmark.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work" style="--c:var(--rose);--fog:#f2e1e7">
+        <div class="name">ClaimCast · FinTech / Healthcare</div>
+        <h3>See what insurance will refuse before admission</h3>
+        <p>Health policies quietly slash bills after discharge through room-rent sub-limits and proportionate deductions. Our team built ClaimCast to run the insurer's exact arithmetic across 5 admission choices upfront, showing rupee differences and citing each policy clause.</p>
+        <div class="award silver"><span class="medal" aria-hidden="true">2nd</span><span>GE HealthCare Challenge · 1st Runner Up</span></div>
+        <details>
+          <summary>Why the LLM isn't allowed to do math</summary>
+          <div class="story">
+            <p>An LLM extracts and quotes policy clauses (verified verbatim against the PDF), while a shared TypeScript engine runs on both client and API so saved calculations never drift by a rupee.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work" style="--c:var(--teal);--fog:#dcebe5">
+        <div class="name">Amazon ML Challenge 2025</div>
+        <h3>3rd of 80,000+ on multimodal pricing</h3>
+        <p>Predicted product sale prices from noisy titles, descriptions, and structured attributes (SMAPE metric). Our team used DeBERTa with cross-attention fusion so text tokens selectively attend to brand and category signals; I owned data analysis and feature engineering.</p>
+        <div class="award bronze"><span class="medal" aria-hidden="true">3rd</span><span>Top 0.01% · 80,000+ participants</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="exp" aria-labelledby="e">
+    <div class="sec-head">
+      <h2 id="e">Experience</h2>
+      <span class="sec-hint">Shipping inside messy orgs &amp; hardware constraints</span>
+    </div>
+
+    <div class="cards">
+      <article class="work wide" style="--c:var(--butter);--fog:#f0e9d2">
+        <div class="name">SDE Intern · STMicroelectronics · Jun–Dec 2025</div>
+        <h3>Cut intern onboarding from a week to ~2 days, and audited 200+ flows</h3>
+        <p>New interns lost days hunting through scattered PDFs and wikis. I interviewed teammates to find where people got stuck, built an on-prem RAG assistant (ChromaDB + local embeddings so internal docs never left the network), and automated 200+ TypeScript Playwright tests that surfaced both UI bugs and auth gaps.</p>
+        <div class="chart" role="img" aria-label="Estimated onboarding ramp-up fell from about 7 days to 2 days">
+          <div class="bar"><span>Before</span><div class="track"><i style="--w:100%">~7 days</i></div></div>
+          <div class="bar after"><span>After</span><div class="track"><i style="--w:30%">~2 days</i></div></div>
+        </div>
+        <details>
+          <summary>Details &amp; honest measurement note</summary>
+          <div class="story">
+            <p><b>Playwright triage:</b> 66% passed, 24% were fixable app bugs, and 10% exposed structural auth/API issues. Structured with Page Object Model and gated on <code>waitForResponse</code> instead of sleep timeouts.</p>
+            <p><b>Caveat:</b> The 7-to-2 day improvement came from interviewing 5 interns before and 4 after deployment, not a randomized trial.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work wide" style="--c:var(--orange);--fog:#f4e6dc">
+        <div class="name">Project Lead · Vayu Labs · Jan 2026 to now</div>
+        <h3>50+ supplier calls, 8 user interviews, and a withdrawn metric</h3>
+        <p>Building a low-cost, high-airflow purifier for Indian classrooms in a 2-person team. When suppliers refused prototype orders, I called 50+ vendors until we sourced usable blowers and built a laser-cut MERV 13 enclosure.</p>
+        <div class="award"><span class="medal" aria-hidden="true">★</span><span>E-Pitch Café Budding Star · INR 1,00,000 Seed Grant</span></div>
+        <div class="chart" role="img" aria-label="Measured airflow rose from 191 CFM to 523 CFM across builds">
+          <div class="bar"><span>Build 1</span><div class="track"><i style="--w:36%">191 CFM</i></div></div>
+          <div class="bar after"><span>Build 2</span><div class="track"><i style="--w:100%">523 CFM</i></div></div>
+        </div>
+        <details>
+          <summary>Why we pulled back our own earlier number</summary>
+          <div class="story">
+            <p>An earlier report cited ~300 CFM. A follow-up reading measured 191 CFM, so we withdrew the flattering number, redesigned the case and filter, and hit 523 CFM. Caveats: both case and filter grade changed, the fan is loud, and whole-room CADR is not measured yet.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work" style="--c:var(--lav);--fog:#e7e3f1">
+        <div class="name">Development Head · CIPD, IIIT Delhi · 2025</div>
+        <h3>Cut prototype build time from a month to a week</h3>
+        <p>Led 5 prototype teams (20+ members). Stopped every team from burning weeks on boilerplate by standardizing starter repos and running 20-minute weekly blocker reviews.</p>
+      </article>
+
+      <article class="work" style="--c:var(--sky);--fog:#edeae3">
+        <div class="name">Education · IIIT Delhi · 2022 to 2027</div>
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <p>CGPA 7.71 · Dean's List for academic performance (2024–25).</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="p">
+    <div class="sec-head">
+      <h2 id="p">Systems &amp; security</h2>
+      <span class="sec-hint">Try editing the audit log below</span>
+    </div>
+
+    <div class="cards">
+      <article class="work wide" style="--c:var(--lav);--fog:#e7e3f1">
+        <a class="gh" href="https://github.com/hrsh-kr/Secure-Job-Portal" aria-label="Meridian code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <div class="name">Meridian · FastAPI, PostgreSQL, Security</div>
+        <h3>Built a secure job portal, then tried to break it</h3>
+        <p>I owned the backend security stack for a 3-person team: Argon2id, PyJWT (migrated off <code>python-jose</code> CVEs) with device fingerprinting, TOTP 2FA, double-submit CSRF, Fernet-encrypted uploads, and a hash-chained RSA audit log. Then we ran 129 attack checks on ourselves and pentested 24 peer teams (finding 15+ bugs including privilege escalation).</p>
+
+        <div class="toy" aria-label="Interactive hash-chained audit log demo">
+          <div class="toy-head">
+            <b>Try to tamper with the audit log (edit any line)</b>
+            <button class="reset" type="button">Reset log</button>
+          </div>
+          <div class="log">
+            <label><input value="09:02 Asha logged in" aria-label="Audit log line 1"><em>sealed</em></label>
+            <label><input value="09:05 Asha opened resume_42.pdf" aria-label="Audit log line 2"><em>sealed</em></label>
+            <label><input value="09:11 Admin updated role -> recruiter" aria-label="Audit log line 3"><em>sealed</em></label>
+          </div>
+          <div class="toy-foot">
+            <span class="verdict" aria-live="polite">Every entry hashes the entry before it.</span>
+            <span>Real backend also signs each row with RSA.</span>
+          </div>
+        </div>
+
+        <details>
+          <summary>What broke under k6 load testing</summary>
+          <div class="story">
+            <p class="note"><b>The safest part was the slowest</b>To stop concurrent requests from forking the audit hash chain, I serialized writes with a PostgreSQL advisory lock. Under a k6 flood on Grafana, that lock and pool exhaustion caused 94–99% failures. That taught me why audit pipelines need async queuing off the hot path.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work" style="--c:var(--sage);--fog:#e7ecd8">
+        <a class="gh" href="https://github.com/hrsh-kr/Degree-Certificate-Server" aria-label="Degree Certificate Server code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <div class="name">Degree Certificate Server · Flask &amp; Crypto</div>
+        <h3>Two RSA engines in one verifier</h3>
+        <p>Issues signed PDF transcripts and verifies tampering publicly: one mode runs hand-coded 128-bit RSA (Miller-Rabin + extended GCD) to prove the math; the other signs raw PDF bytes with 2048-bit RSA-PSS and multi-server NTP timestamps. Team of two.</p>
+      </article>
+
+      <article class="work" style="--c:var(--aqua);--fog:#dceaee">
+        <a class="gh" href="https://github.com/hrsh-kr/SyncWell" aria-label="SyncWell code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <div class="name">SyncWell · Kotlin, Compose, Room</div>
+        <h3>Offline-first Android health tracker</h3>
+        <p>Led the MVVM + Hilt data layer across 4 teammates: local Room writes for zero-latency UI, background Firestore sync, and exact-time AlarmManager medicine alerts. Lesson learned the hard way: shipping a leftover debug <code>deleteDatabase</code> call once wiped local storage on cold start. It is now the first line I grep before any release.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="end">
+    <span><strong>Harsh Kumar</strong> · IIIT Delhi, CSE 2027</span>
+    <span><a href="mailto:harsh41kr@gmail.com">harsh41kr@gmail.com</a> · <a href="https://github.com/hrsh-kr">github.com/hrsh-kr</a></span>
+  </footer>
 </main>
 </div>
 
 <script>
-// Headline: three beats typed one after another, all three stay on screen. Click to replay.
-const h1=document.querySelector('h1'),beats=[...h1.querySelectorAll('.typed')],words=beats.map(b=>b.textContent);
-const caret=document.createElement('i');caret.className='caret';
-let run=0;
-const type=()=>{
- const me=++run;
- beats.forEach(b=>b.textContent='');
- let line=0,n=0;
- beats[0].after(caret);h1.classList.add('busy');
- const step=()=>{
-  if(me!==run)return;
-  n++;beats[line].textContent=words[line].slice(0,n);
-  if(n<words[line].length)return setTimeout(step,65+Math.random()*60);
-  if(line<beats.length-1){line++;n=0;beats[line].after(caret);return setTimeout(step,420)}
-  h1.classList.remove('busy');
- };
- setTimeout(step,500);
+// Typed headline: replays on click; respects reduced motion
+const h1 = document.querySelector('h1');
+const beats = [...h1.querySelectorAll('.typed')];
+const words = beats.map(b => b.textContent);
+const caret = document.createElement('i');
+caret.className = 'caret';
+let run = 0;
+
+const typeHeadline = () => {
+  const me = ++run;
+  beats.forEach(b => { b.textContent = ''; });
+  let line = 0, n = 0;
+  beats[0].after(caret);
+  h1.classList.add('busy');
+  const step = () => {
+    if (me !== run) return;
+    n++;
+    beats[line].textContent = words[line].slice(0, n);
+    if (n < words[line].length) return setTimeout(step, 60 + Math.random() * 55);
+    if (line < beats.length - 1) {
+      line++; n = 0;
+      beats[line].after(caret);
+      return setTimeout(step, 380);
+    }
+    h1.classList.remove('busy');
+  };
+  setTimeout(step, 420);
 };
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){caret.remove()}
-else{h1.addEventListener('click',type);type()}
 
-// Mark the section being read
-const links=[...document.querySelectorAll('nav a')];
-const mark=()=>{let on=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.45)on=a});if(innerHeight+scrollY>=document.body.scrollHeight-4)on=links.at(-1);links.forEach(a=>a.classList.toggle('on',a===on))};
-addEventListener('scroll',mark,{passive:true});addEventListener('load',mark);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  caret.remove();
+} else {
+  h1.addEventListener('click', typeHeadline);
+  typeHeadline();
+}
 
-// Chained seals: each one depends on its line and every line before it
-const inputs=[...document.querySelectorAll('.log input')],original=inputs.map(i=>i.value),verdict=document.querySelector('.verdict');
-const seal=lines=>{let h=2166136261;return lines.map(s=>{for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h})};
-const check=()=>{const good=seal(original),now=seal(inputs.map(i=>i.value));let first=-1;inputs.forEach((x,i)=>{const bad=good[i]!==now[i];if(bad&&first<0)first=i;x.parentElement.classList.toggle('bad',bad);x.nextElementSibling.textContent=bad?'broken':'sealed'});verdict.textContent=first<0?'Every seal matches.':first===inputs.length-1?`Caught. Line ${first+1} was changed, so its seal fails.`:`Caught. Line ${first+1} was changed, so it and everything after it fail.`};
-inputs.forEach(i=>i.oninput=check);
-document.querySelector('.reset').onclick=()=>{inputs.forEach((x,i)=>x.value=original[i]);check()};
+// Active section marker
+const navLinks = [...document.querySelectorAll('nav a')];
+const markNav = () => {
+  let on = navLinks[0];
+  navLinks.forEach(a => {
+    const target = document.querySelector(a.hash);
+    if (target && target.getBoundingClientRect().top < innerHeight * 0.42) on = a;
+  });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) on = navLinks.at(-1);
+  navLinks.forEach(a => a.classList.toggle('on', a === on));
+};
+addEventListener('scroll', markNav, { passive: true });
+addEventListener('load', markNav);
+
+// Interactive Vayu guardrail simulator
+const vayuCases = {
+  diwali: {
+    verdict: 'Stay in today. Move school assembly indoors.',
+    meta: 'Source: Lodhi Road monitor (3.8 km away, live). US AQI 500.',
+    guard: "Guard check passed: every number in Bedrock's reply matches the verified snapshot."
+  },
+  moderate: {
+    verdict: 'Walk is okay for most; sensitive kids should keep it short.',
+    meta: 'Source: Nearest monitor, US AQI 61 (Moderate).',
+    guard: 'Guard caught drift: LLM called AQI 61 "good air". Output blocked and replaced with plain rule wording.'
+  },
+  hallucinate: {
+    verdict: 'Mask recommended for outdoor commute.',
+    meta: 'Source: OpenAQ live reading, PM2.5 112 ug/m3.',
+    guard: 'Guard caught invented number: LLM added "240" not present in context. Plain deterministic rule text sent instead.'
+  }
+};
+const vButtons = [...document.querySelectorAll('[data-vayu]')];
+const vVerdict = document.getElementById('v-verdict');
+const vMeta = document.getElementById('v-meta');
+const vGuard = document.getElementById('v-guard');
+vButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = vayuCases[btn.dataset.vayu];
+    if (!item) return;
+    vButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    vVerdict.textContent = item.verdict;
+    vMeta.textContent = item.meta;
+    vGuard.textContent = item.guard;
+  });
+});
+
+// Meridian chained-seal audit log demo (FNV-1a chain)
+const logInputs = [...document.querySelectorAll('.log input')];
+const originalLogs = logInputs.map(i => i.value);
+const verdictEl = document.querySelector('.verdict');
+const sealChain = lines => {
+  let h = 2166136261;
+  return lines.map(s => {
+    for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    return h;
+  });
+};
+const checkChain = () => {
+  const good = sealChain(originalLogs);
+  const now = sealChain(logInputs.map(i => i.value));
+  let firstBad = -1;
+  logInputs.forEach((input, idx) => {
+    const bad = good[idx] !== now[idx];
+    if (bad && firstBad < 0) firstBad = idx;
+    input.parentElement.classList.toggle('bad', bad);
+    input.nextElementSibling.textContent = bad ? 'broken' : 'sealed';
+  });
+  if (firstBad < 0) {
+    verdictEl.textContent = 'All seals intact. Every line hashes the one before it.';
+  } else if (firstBad === logInputs.length - 1) {
+    verdictEl.textContent = `Tamper caught on line ${firstBad + 1}. Its seal no longer matches.`;
+  } else {
+    verdictEl.textContent = `Tamper caught on line ${firstBad + 1}. It breaks every line after it.`;
+  }
+};
+logInputs.forEach(i => i.addEventListener('input', checkChain));
+document.querySelector('.reset').addEventListener('click', () => {
+  logInputs.forEach((x, i) => { x.value = originalLogs[i]; });
+  checkChain();
+});
 </script>
 </body>
 </html>
